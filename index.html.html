@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>淡路島 旅のしおり 2026.4.5-6</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sea: #4BA3C7;
+    --sea-light: #A8D8EA;
+    --sea-pale: #E8F6FB;
+    --sand: #F5E6C8;
+    --sand-dark: #E8C87A;
+    --green: #7BC67E;
+    --green-dark: #4A9B4F;
+    --coral: #F4845F;
+    --coral-light: #FBBFA8;
+    --purple: #A78BCA;
+    --cream: #FFFDF5;
+    --brown: #7B5544;
+    --text: #3A2E28;
+    --text-light: #7A6A60;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    font-family: 'Zen Maru Gothic', sans-serif;
+    color: var(--text);
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  /* ========== 表紙 ========== */
+  .cover {
+    background: linear-gradient(160deg, #1a6fa8 0%, #4BA3C7 40%, #7BC9D8 70%, #A8E6F0 100%);
+    border-radius: 24px;
+    padding: 0;
+    margin-bottom: 24px;
+    overflow: hidden;
+    position: relative;
+    min-height: 520px;
+    box-shadow: 0 8px 32px rgba(75,163,199,0.3);
+  }
+
+  .cover-waves {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 200px;
+  }
+
+  .cover-content {
+    position: relative;
+    z-index: 2;
+    padding: 48px 36px 180px;
+    text-align: center;
+  }
+
+  .cover-emoji-row {
+    font-size: 48px;
+    margin-bottom: 16px;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .cover-title-sub {
+    font-family: 'Klee One', cursive;
+    font-size: 14px;
+    color: rgba(255,255,255,0.85);
+    letter-spacing: 4px;
+    margin-bottom: 8px;
+  }
+
+  .cover-title {
+    font-size: 42px;
+    font-weight: 900;
+    color: white;
+    text-shadow: 2px 3px 0 rgba(0,80,140,0.3);
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
+  .cover-title span {
+    color: var(--sand-dark);
+  }
+
+  .cover-date {
+    display: inline-block;
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(255,255,255,0.5);
+    border-radius: 50px;
+    padding: 8px 24px;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    margin-top: 16px;
+    letter-spacing: 2px;
+  }
+
+  /* 表紙の波 SVG */
+  .cover-scene {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 200px;
+  }
+
+  /* ========== セクション共通 ========== */
+  .page {
+    background: white;
+    border-radius: 20px;
+    padding: 28px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .page::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    border-radius: 20px 20px 0 0;
+  }
+
+  .page.blue::before { background: linear-gradient(90deg, var(--sea), var(--sea-light)); }
+  .page.green::before { background: linear-gradient(90deg, var(--green-dark), var(--green)); }
+  .page.coral::before { background: linear-gradient(90deg, var(--coral), var(--coral-light)); }
+  .page.purple::before { background: linear-gradient(90deg, var(--purple), #c4a8e8); }
+  .page.sand::before { background: linear-gradient(90deg, var(--sand-dark), var(--sand)); }
+
+  .section-title {
+    font-size: 20px;
+    font-weight: 900;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-title .icon {
+    font-size: 26px;
+  }
+
+  /* ========== あいさつページ ========== */
+  .greeting-box {
+    background: var(--sea-pale);
+    border-radius: 16px;
+    padding: 20px 24px;
+    border-left: 4px solid var(--sea);
+    font-family: 'Klee One', cursive;
+    font-size: 15px;
+    line-height: 2;
+    color: var(--text);
+  }
+
+  .greeting-illust {
+    text-align: center;
+    font-size: 52px;
+    margin: 16px 0 8px;
+    letter-spacing: 8px;
+  }
+
+  /* ========== メンバー表 ========== */
+  .member-cards {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .member-card {
+    flex: 1;
+    min-width: 120px;
+    background: var(--sand);
+    border-radius: 14px;
+    padding: 16px 12px;
+    text-align: center;
+  }
+
+  .member-card .emoji { font-size: 36px; }
+  .member-card .name { font-weight: 700; font-size: 14px; margin-top: 6px; }
+  .member-card .role { font-size: 11px; color: var(--text-light); margin-top: 2px; }
+
+  /* ========== タイムライン ========== */
+  .day-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .day-badge {
+    background: var(--sea);
+    color: white;
+    font-weight: 900;
+    font-size: 13px;
+    padding: 6px 16px;
+    border-radius: 50px;
+    letter-spacing: 1px;
+    flex-shrink: 0;
+  }
+
+  .day-badge.day2 { background: var(--green-dark); }
+
+  .day-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .timeline {
+    position: relative;
+    padding-left: 20px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 4px;
+    bottom: 4px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--sea-light), var(--green));
+    border-radius: 2px;
+  }
+
+  .tl-item {
+    position: relative;
+    margin-bottom: 18px;
+  }
+
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -16px;
+    top: 6px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: white;
+    border: 2.5px solid var(--sea);
+    box-shadow: 0 0 0 3px rgba(75,163,199,0.15);
+    z-index: 1;
+  }
+
+  .tl-item.hotel::before { border-color: var(--coral); box-shadow: 0 0 0 3px rgba(244,132,95,0.15); }
+  .tl-item.onsen::before { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(167,139,202,0.15); }
+  .tl-item.meal::before { border-color: var(--sand-dark); box-shadow: 0 0 0 3px rgba(232,200,122,0.2); }
+  .tl-item.day2::before { border-color: var(--green-dark); box-shadow: 0 0 0 3px rgba(74,155,79,0.15); }
+
+  .tl-time {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--sea);
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+  }
+
+  .tl-item.hotel .tl-time { color: var(--coral); }
+  .tl-item.onsen .tl-time { color: var(--purple); }
+  .tl-item.meal .tl-time { color: #b8962e; }
+  .tl-item.day2 .tl-time { color: var(--green-dark); }
+
+  .tl-content {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 10px 14px;
+    border: 1px solid rgba(0,0,0,0.05);
+  }
+
+  .tl-spot {
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .tl-note {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-top: 3px;
+    font-family: 'Klee One', cursive;
+    line-height: 1.6;
+  }
+
+  /* ========== スポットカード ========== */
+  .spot-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .spot-card {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1.5px solid rgba(0,0,0,0.07);
+  }
+
+  .spot-card-header {
+    padding: 14px 18px 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .spot-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--sea);
+    color: white;
+    font-size: 13px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .spot-illust {
+    font-size: 44px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .spot-info { flex: 1; }
+
+  .spot-name {
+    font-size: 16px;
+    font-weight: 900;
+    margin-bottom: 2px;
+  }
+
+  .spot-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+
+  .tag {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 50px;
+    background: var(--sea-pale);
+    color: var(--sea);
+  }
+
+  .tag.green { background: #E8F5E8; color: var(--green-dark); }
+  .tag.coral { background: #FFF0EA; color: var(--coral); }
+  .tag.purple { background: #F4EFF9; color: var(--purple); }
+  .tag.sand { background: var(--sand); color: var(--brown); }
+
+  .spot-desc {
+    font-size: 12.5px;
+    color: var(--text);
+    line-height: 1.7;
+    font-family: 'Klee One', cursive;
+  }
+
+  .spot-trivia {
+    background: var(--sand);
+    border-top: 1.5px dashed rgba(0,0,0,0.1);
+    padding: 10px 18px;
+  }
+
+  .trivia-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--brown);
+    margin-bottom: 4px;
+  }
+
+  .trivia-text {
+    font-size: 12px;
+    color: var(--text);
+    line-height: 1.7;
+    font-family: 'Klee One', cursive;
+  }
+
+  /* ========== 持ち物チェック ========== */
+  .checklist {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--cream);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 13px;
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+
+  .check-box {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    border: 2px solid var(--sea-light);
+    flex-shrink: 0;
+  }
+
+  /* ========== 豆知識コラム ========== */
+  .trivia-col {
+    background: linear-gradient(135deg, #FFF8E7, #FFF0F5);
+    border-radius: 16px;
+    padding: 18px;
+    margin-top: 12px;
+    border: 1.5px solid rgba(232,200,122,0.4);
+  }
+
+  .trivia-col-title {
+    font-size: 13px;
+    font-weight: 900;
+    color: var(--brown);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .trivia-col-body {
+    font-size: 12.5px;
+    font-family: 'Klee One', cursive;
+    line-height: 1.8;
+    color: var(--text);
+  }
+
+  /* ========== ホテル情報 ========== */
+  .hotel-card {
+    background: linear-gradient(135deg, #1a6fa8 0%, #4BA3C7 100%);
+    border-radius: 18px;
+    padding: 22px 20px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hotel-card::after {
+    content: '♨';
+    position: absolute;
+    right: 16px;
+    top: 16px;
+    font-size: 60px;
+    opacity: 0.15;
+  }
+
+  .hotel-name {
+    font-size: 20px;
+    font-weight: 900;
+    margin-bottom: 6px;
+  }
+
+  .hotel-sub {
+    font-size: 12px;
+    opacity: 0.85;
+    margin-bottom: 14px;
+    font-family: 'Klee One', cursive;
+  }
+
+  .hotel-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .hotel-info-item {
+    background: rgba(255,255,255,0.2);
+    border-radius: 10px;
+    padding: 8px 12px;
+  }
+
+  .hotel-info-label {
+    font-size: 10px;
+    opacity: 0.8;
+    margin-bottom: 2px;
+  }
+
+  .hotel-info-value {
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .onsen-row {
+    margin-top: 12px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 12px;
+    padding: 10px 14px;
+  }
+
+  .onsen-title {
+    font-size: 11px;
+    opacity: 0.85;
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+
+  .onsen-badges {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .onsen-badge {
+    background: rgba(255,255,255,0.25);
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 50px;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  /* ========== 天気・注意事項 ========== */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .tip-card {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 14px;
+    border: 1.5px solid rgba(0,0,0,0.06);
+    text-align: center;
+  }
+
+  .tip-card .emoji { font-size: 28px; }
+  .tip-card .label { font-size: 11px; font-weight: 700; color: var(--text-light); margin: 4px 0 2px; }
+  .tip-card .value { font-size: 13px; font-weight: 700; }
+
+  /* ========== 裏表紙 ========== */
+  .back-cover {
+    background: linear-gradient(160deg, #2d5a27 0%, #4A9B4F 40%, #7BC67E 80%, #A8E6AA 100%);
+    border-radius: 24px;
+    padding: 40px 30px;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(74,155,79,0.3);
+  }
+
+  .back-cover-emoji { font-size: 52px; margin-bottom: 12px; letter-spacing: 8px; }
+  .back-cover-title { font-size: 24px; font-weight: 900; text-shadow: 1px 2px 0 rgba(0,60,10,0.3); margin-bottom: 8px; }
+  .back-cover-sub { font-family: 'Klee One', cursive; font-size: 14px; opacity: 0.9; line-height: 2; }
+
+  /* ========== 分割線 ========== */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+    font-size: 18px;
+    color: var(--sea-light);
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--sea-light), transparent);
+  }
+
+  /* ========== 地図代替ルート図 ========== */
+  .route-svg-wrap {
+    background: var(--sea-pale);
+    border-radius: 16px;
+    padding: 16px;
+    margin-top: 8px;
+  }
+
+  .route-note {
+    font-size: 11px;
+    color: var(--text-light);
+    text-align: center;
+    margin-top: 8px;
+    font-family: 'Klee One', cursive;
+  }
+
+  @media print {
+    body { padding: 0; }
+    .page { box-shadow: none; border: 1px solid #eee; page-break-inside: avoid; }
+    .cover, .back-cover { page-break-after: always; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== 表紙 ========== -->
+<div class="cover">
+  <div class="cover-content">
+    <div class="cover-emoji-row">🌊 🐚 🌺</div>
+    <div class="cover-title-sub">AWAJI ISLAND DRIVE TRIP</div>
+    <div class="cover-title">淡路島<span>たびの</span><br>しおり</div>
+    <div class="cover-date">📅 2026年4月5日（日）〜6日（月）</div>
+  </div>
+  <div class="cover-scene">
+    <svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" width="100%" height="100%">
+      <!-- 空 -->
+      <rect width="800" height="200" fill="#87CEEB" opacity="0.3"/>
+      <!-- 山・島のシルエット -->
+      <ellipse cx="200" cy="180" rx="160" ry="60" fill="#3a7d44" opacity="0.7"/>
+      <ellipse cx="550" cy="185" rx="200" ry="50" fill="#2d6a35" opacity="0.6"/>
+      <!-- 海 -->
+      <rect y="140" width="800" height="60" fill="#1a6fa8" opacity="0.5"/>
+      <!-- 波1 -->
+      <path d="M0 150 Q50 140 100 150 Q150 160 200 150 Q250 140 300 150 Q350 160 400 150 Q450 140 500 150 Q550 160 600 150 Q650 140 700 150 Q750 160 800 150 L800 200 L0 200Z" fill="#A8D8EA" opacity="0.6"/>
+      <!-- 波2 -->
+      <path d="M0 165 Q60 155 120 165 Q180 175 240 165 Q300 155 360 165 Q420 175 480 165 Q540 155 600 165 Q660 175 720 165 Q760 158 800 165 L800 200 L0 200Z" fill="#4BA3C7" opacity="0.5"/>
+      <!-- 波3（前面） -->
+      <path d="M0 178 Q80 168 160 178 Q240 188 320 178 Q400 168 480 178 Q560 188 640 178 Q720 168 800 178 L800 200 L0 200Z" fill="white" opacity="0.35"/>
+      <!-- 灯台 -->
+      <rect x="680" y="100" width="14" height="50" fill="white" rx="2"/>
+      <polygon points="680,100 694,100 687,88" fill="#F4845F"/>
+      <rect x="676" y="148" width="22" height="6" fill="#ccc" rx="1"/>
+      <!-- 船 -->
+      <ellipse cx="120" cy="163" rx="28" ry="7" fill="white" opacity="0.8"/>
+      <rect x="115" y="145" width="4" height="18" fill="#ccc"/>
+      <path d="M119 148 L130 155 L119 155Z" fill="#F4845F" opacity="0.8"/>
+      <!-- 鳥 -->
+      <path d="M300 90 Q308 85 316 90" stroke="white" stroke-width="2" fill="none"/>
+      <path d="M330 80 Q338 75 346 80" stroke="white" stroke-width="2" fill="none"/>
+      <path d="M260 105 Q266 101 272 105" stroke="white" stroke-width="1.5" fill="none"/>
+      <!-- 太陽 -->
+      <circle cx="100" cy="50" r="22" fill="#FFD700" opacity="0.85"/>
+      <line x1="100" y1="20" x2="100" y2="12" stroke="#FFD700" stroke-width="2.5" opacity="0.7"/>
+      <line x1="124" y1="26" x2="130" y2="20" stroke="#FFD700" stroke-width="2.5" opacity="0.7"/>
+      <line x1="130" y1="50" x2="138" y2="50" stroke="#FFD700" stroke-width="2.5" opacity="0.7"/>
+      <line x1="124" y1="74" x2="130" y2="80" stroke="#FFD700" stroke-width="2.5" opacity="0.7"/>
+      <line x1="76" y1="26" x2="70" y2="20" stroke="#FFD700" stroke-width="2.5" opacity="0.7"/>
+    </svg>
+  </div>
+</div>
+
+<!-- ========== はじめに ========== -->
+<div class="page blue">
+  <div class="section-title"><span class="icon">💌</span> はじめに</div>
+  <div class="greeting-illust">🌺 🐚 🎹 🐑 🏯</div>
+  <div class="greeting-box">
+    いざ、国生み神話の島へ！<br><br>
+    明石海峡大橋を渡ってたどり着く<strong>淡路島</strong>。<br>
+    春の潮風を感じながら、安藤忠雄建築・世界のミニチュア・<br>
+    海を望む温泉・コアラ…と、盛りだくさんの2日間🎉<br><br>
+    部屋食でゆったり、朝バイキングでしっかり、<br>
+    温泉でほっこり。最高のドライブ旅にしましょう🚗💨
+  </div>
+  <div class="trivia-col" style="margin-top:16px;">
+    <div class="trivia-col-title">🔍 淡路島って？</div>
+    <div class="trivia-col-body">
+      面積約592km²で日本最大の湾岸島。古事記では伊弉諾尊・伊弉冉尊が最初に産んだ島（国生み神話）とされ、「国生みの島」とも呼ばれます。淡路玉ねぎ・淡路牛など食の宝庫でもあり、年間観光客数は約1,400万人！
+    </div>
+  </div>
+</div>
+
+<!-- ========== メンバー ========== -->
+<div class="page sand">
+  <div class="section-title"><span class="icon">👨‍👩‍👧‍👦</span> メンバー</div>
+  <div class="member-cards">
+    <div class="member-card">
+      <div class="emoji">🧑‍💼</div>
+      <div class="name">パパ</div>
+      <div class="role">ドライバー担当</div>
+    </div>
+    <div class="member-card">
+      <div class="emoji">👩</div>
+      <div class="name">ママ</div>
+      <div class="role">ナビ・カメラ担当</div>
+    </div>
+    <div class="member-card">
+      <div class="emoji">🧑‍🎓</div>
+      <div class="name">息子</div>
+      <div class="role">体力担当</div>
+    </div>
+    <div class="member-card">
+      <div class="emoji">👧🎹</div>
+      <div class="name">娘</div>
+      <div class="role">ピアノ演奏担当</div>
+    </div>
+  </div>
+  <div class="trivia-col" style="margin-top:16px;">
+    <div class="trivia-col-title">🚗 京都〜淡路島のアクセス</div>
+    <div class="trivia-col-body">
+      京都東IC → 阪神高速 → 神戸淡路鳴門道 → 淡路IC まで約1時間20分（90km）。明石海峡大橋の通行料は普通車で3,090円（ETC）。橋の上から見る明石海峡は絶景！
+    </div>
+  </div>
+</div>
+
+<!-- ========== ルート概要 ========== -->
+<div class="page blue">
+  <div class="section-title"><span class="icon">🗺️</span> 全体ルート</div>
+  <div class="route-svg-wrap">
+    <svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" width="100%">
+      <!-- 背景 -->
+      <rect width="720" height="320" fill="#E8F6FB" rx="12"/>
+      <!-- 島のシルエット（淡路島の大まかな形） -->
+      <path d="M360 20 Q420 30 450 70 Q480 110 470 160 Q460 210 430 250 Q400 290 360 300 Q320 290 290 250 Q260 210 250 160 Q240 110 270 70 Q300 30 360 20Z" fill="#C8E6C9" stroke="#A5D6A7" stroke-width="2" opacity="0.7"/>
+      <!-- 海 -->
+      <text x="100" y="170" font-size="22" opacity="0.5">🌊</text>
+      <text x="560" y="200" font-size="22" opacity="0.5">🌊</text>
+      <text x="80" y="280" font-size="16" opacity="0.4">播磨灘</text>
+      <text x="560" y="280" font-size="16" opacity="0.4">大阪湾</text>
+
+      <!-- スポット -->
+      <!-- 京都 -->
+      <circle cx="620" cy="40" r="10" fill="#4BA3C7" stroke="white" stroke-width="2"/>
+      <text x="636" y="44" font-size="12" fill="#1a6fa8" font-weight="bold">京都</text>
+      <text x="618" y="58" font-size="10" fill="#666">出発</text>
+
+      <!-- 矢印：京都→夢舞台 -->
+      <path d="M616 48 Q560 60 470 80" stroke="#4BA3C7" stroke-width="2" stroke-dasharray="5,3" fill="none" marker-end="url(#arr)"/>
+
+      <!-- ① 夢舞台 -->
+      <circle cx="460" cy="85" r="12" fill="#F4845F" stroke="white" stroke-width="2.5"/>
+      <text x="440" y="108" font-size="11" fill="#F4845F" font-weight="bold" text-anchor="middle">①夢舞台</text>
+
+      <!-- ② クラフトサーカス -->
+      <circle cx="390" cy="72" r="12" fill="#7BC67E" stroke="white" stroke-width="2.5"/>
+      <text x="380" y="95" font-size="11" fill="#4A9B4F" font-weight="bold" text-anchor="middle">②クラフト</text>
+      <text x="380" y="108" font-size="11" fill="#4A9B4F" font-weight="bold" text-anchor="middle">サーカス</text>
+      <path d="M452 87 L402 76" stroke="#F4845F" stroke-width="2" fill="none" marker-end="url(#arr2)"/>
+
+      <!-- ③ ONOKORO -->
+      <circle cx="370" cy="160" r="12" fill="#A78BCA" stroke="white" stroke-width="2.5"/>
+      <text x="355" y="183" font-size="11" fill="#7B5BAA" font-weight="bold" text-anchor="middle">③ONOKORO</text>
+      <path d="M382 82 Q380 120 374 150" stroke="#7BC67E" stroke-width="2" fill="none" marker-end="url(#arr3)"/>
+
+      <!-- 洲本城（立ち寄り） -->
+      <circle cx="400" cy="220" r="9" fill="#E8C87A" stroke="white" stroke-width="2"/>
+      <text x="416" y="218" font-size="10" fill="#b8962e" font-weight="bold">洲本城</text>
+      <text x="416" y="230" font-size="9" fill="#999">★立ち寄り</text>
+      <path d="M374 172 Q385 200 393 213" stroke="#A78BCA" stroke-width="2" fill="none" marker-end="url(#arr4)"/>
+
+      <!-- ④ ホテル -->
+      <circle cx="410" cy="258" r="12" fill="#1a6fa8" stroke="white" stroke-width="2.5"/>
+      <text x="430" y="255" font-size="11" fill="#1a6fa8" font-weight="bold">④ホテル</text>
+      <text x="430" y="267" font-size="10" fill="#4BA3C7">ニューアワジ</text>
+      <path d="M403 228 L408 248" stroke="#E8C87A" stroke-width="2" fill="none" marker-end="url(#arr5)"/>
+
+      <!-- ⑤ イングランドの丘 -->
+      <circle cx="310" cy="272" r="12" fill="#4A9B4F" stroke="white" stroke-width="2.5"/>
+      <text x="295" y="295" font-size="11" fill="#2d6a35" font-weight="bold" text-anchor="middle">⑤イングランド</text>
+      <text x="295" y="307" font-size="11" fill="#2d6a35" font-weight="bold" text-anchor="middle">の丘</text>
+      <path d="M398 262 Q360 268 322 270" stroke="#1a6fa8" stroke-width="2" stroke-dasharray="5,3" fill="none" marker-end="url(#arr6)"/>
+
+      <!-- 帰路 -->
+      <path d="M310 262 Q250 200 200 120 Q180 80 620 45" stroke="#4A9B4F" stroke-width="1.5" stroke-dasharray="4,4" fill="none" opacity="0.5"/>
+      <text x="200" y="115" font-size="10" fill="#4A9B4F" opacity="0.8" font-weight="bold">← 帰路</text>
+
+      <!-- 凡例 -->
+      <rect x="8" y="8" width="130" height="76" rx="8" fill="white" opacity="0.85"/>
+      <circle cx="20" cy="22" r="5" fill="#F4845F"/>
+      <text x="30" y="26" font-size="10" fill="#333">1日目スポット</text>
+      <circle cx="20" cy="38" r="5" fill="#4A9B4F"/>
+      <text x="30" y="42" font-size="10" fill="#333">2日目スポット</text>
+      <line x1="14" y1="54" x2="26" y2="54" stroke="#4BA3C7" stroke-width="2" stroke-dasharray="4,2"/>
+      <text x="30" y="58" font-size="10" fill="#333">ルート</text>
+      <circle cx="20" cy="70" r="4" fill="#E8C87A" stroke="white" stroke-width="1.5"/>
+      <text x="30" y="74" font-size="10" fill="#333">立ち寄りスポット</text>
+
+      <!-- 矢印マーカー定義 -->
+      <defs>
+        <marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+          <path d="M0,0 L6,3 L0,6Z" fill="#4BA3C7"/>
+        </marker>
+        <marker id="arr2" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+          <path d="M0,0 L6,3 L0,6Z" fill="#F4845F"/>
+        </marker>
+        <marker id="arr3" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+          <path d="M0,0 L6,3 L0,6Z" fill="#7BC67E"/>
+        </marker>
+        <marker id="arr4" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+          <path d="M0,0 L6,3 L0,6Z" fill="#A78BCA"/>
+        </marker>
+        <marker id="arr5" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+          <path d="M0,0 L6,3 L0,6Z" fill="#E8C87A"/>
+        </marker>
+        <marker id="arr6" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+          <path d="M0,0 L6,3 L0,6Z" fill="#1a6fa8"/>
+        </marker>
+      </defs>
+    </svg>
+  </div>
+  <div class="route-note">北部〜中部〜洲本（泊）→ 南部 の効率ルート 🚗</div>
+</div>
+
+<!-- ========== 1日目タイムライン ========== -->
+<div class="page blue">
+  <div class="day-header">
+    <div class="day-badge">DAY 1 ☀️</div>
+    <div class="day-title">4月5日（日）北部〜中部〜洲本</div>
+  </div>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-time">07:00</div>
+      <div class="tl-content">
+        <div class="tl-spot">🚗 京都出発</div>
+        <div class="tl-note">阪神高速 → 神戸淡路鳴門道 → 淡路IC（約1時間20分）</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">08:20</div>
+      <div class="tl-content">
+        <div class="tl-spot">🌉 明石海峡大橋を渡る！</div>
+        <div class="tl-note">全長3,911mの世界最大級の吊り橋。橋上からの絶景をお見逃しなく！</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">08:30〜10:00</div>
+      <div class="tl-content">
+        <div class="tl-spot">🎹 ① 淡路夢舞台（夢ピアノ）</div>
+        <div class="tl-note">展望テラス1階の「夢ピアノ」へ。百段苑のスプリングフェスティバルも開催中🌸</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">10:15〜11:30</div>
+      <div class="tl-content">
+        <div class="tl-spot">🎪 ② クラフトサーカス</div>
+        <div class="tl-note">播磨灘の海を一望するシーサイドマーケット。コンビニランチをここのテラスで食べるのが◎</div>
+      </div>
+    </div>
+    <div class="tl-item meal">
+      <div class="tl-time">11:30</div>
+      <div class="tl-content">
+        <div class="tl-spot">🍱 コンビニでランチ調達</div>
+        <div class="tl-note">クラフトサーカス近くのコンビニで購入。園内のテラスで海を見ながらどうぞ</div>
+      </div>
+    </div>
+    <div class="tl-item" style="">
+      <div class="tl-time">12:00〜13:30</div>
+      <div class="tl-content">
+        <div class="tl-spot">🗼 ③ 淡路ワールドパークONOKORO</div>
+        <div class="tl-note">ミニチュアワールドでランチしながら世界旅行気分！ジップラインも🌍</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">13:45</div>
+      <div class="tl-content">
+        <div class="tl-spot">🏯 洲本城跡（軽く立ち寄り）</div>
+        <div class="tl-note">続日本100名城・築城500周年。本丸天守台から大阪湾の絶景を15〜20分で！</div>
+      </div>
+    </div>
+    <div class="tl-item hotel">
+      <div class="tl-time">15:00</div>
+      <div class="tl-content">
+        <div class="tl-spot">🏨 ④ ホテルニューアワジ チェックイン</div>
+        <div class="tl-note">洲本温泉の名湯リゾートホテル。全室朝陽＆海景の眺望</div>
+      </div>
+    </div>
+    <div class="tl-item onsen">
+      <div class="tl-time">15:30〜</div>
+      <div class="tl-content">
+        <div class="tl-spot">♨️ 温泉①（夕方）</div>
+        <div class="tl-note">スパテラス水月「淡路棚田の湯」「くにうみの湯」。宿泊者は無料！</div>
+      </div>
+    </div>
+    <div class="tl-item meal">
+      <div class="tl-time">19:00〜</div>
+      <div class="tl-content">
+        <div class="tl-spot">🍽️ 夕食（部屋食）</div>
+        <div class="tl-note">淡路牛・山海の幸・淡路野菜をお部屋でゆっくり堪能♪</div>
+      </div>
+    </div>
+    <div class="tl-item onsen">
+      <div class="tl-time">21:00〜</div>
+      <div class="tl-content">
+        <div class="tl-spot">♨️ 温泉②（夜）</div>
+        <div class="tl-note">〜24:00まで。男女入れ替え制。星空を眺めながら露天風呂も🌟</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 2日目タイムライン ========== -->
+<div class="page green">
+  <div class="day-header">
+    <div class="day-badge day2">DAY 2 🌄</div>
+    <div class="day-title">4月6日（月）洲本〜南部〜京都へ</div>
+  </div>
+  <div class="timeline">
+    <div class="tl-item day2">
+      <div class="tl-time">06:00〜</div>
+      <div class="tl-content">
+        <div class="tl-spot">♨️ 温泉③（朝）</div>
+        <div class="tl-note">日の出とともに朝の温泉。男女入れ替えで昨夜と違うお風呂へ。朝日と海が最高🌅</div>
+      </div>
+    </div>
+    <div class="tl-item meal">
+      <div class="tl-time">07:30〜</div>
+      <div class="tl-content">
+        <div class="tl-spot">🍳 朝食バイキング</div>
+        <div class="tl-note">淡路島の旬食材が並ぶ朝食バイキングをたっぷり満喫！</div>
+      </div>
+    </div>
+    <div class="tl-item day2">
+      <div class="tl-time">09:00</div>
+      <div class="tl-content">
+        <div class="tl-spot">🏨 チェックアウト</div>
+        <div class="tl-note">忘れ物チェックをしっかりと！</div>
+      </div>
+    </div>
+    <div class="tl-item meal">
+      <div class="tl-time">09:30〜</div>
+      <div class="tl-content">
+        <div class="tl-spot">🍱 コンビニでランチ調達</div>
+        <div class="tl-note">イングランドの丘の園内でのんびり食べるためのランチを調達</div>
+      </div>
+    </div>
+    <div class="tl-item day2">
+      <div class="tl-time">10:00〜12:00</div>
+      <div class="tl-content">
+        <div class="tl-spot">🐨 ⑤ イングランドの丘</div>
+        <div class="tl-note">コアラ・羊・春のネモフィラが満開！ゆったり園内でランチ🌼 9:30〜17:00営業</div>
+      </div>
+    </div>
+    <div class="tl-item day2">
+      <div class="tl-time">12:30</div>
+      <div class="tl-content">
+        <div class="tl-spot">🚗 帰路へ出発</div>
+        <div class="tl-note">淡路島南IC → 神戸淡路鳴門道 → 京都（約2時間）</div>
+      </div>
+    </div>
+    <div class="tl-item day2">
+      <div class="tl-time">14:30頃</div>
+      <div class="tl-content">
+        <div class="tl-spot">🏠 京都到着！おつかれさまでした</div>
+        <div class="tl-note">道の状況によって前後します。早めの出発で余裕を持って！</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== スポットガイド ========== -->
+<div class="page coral">
+  <div class="section-title"><span class="icon">📍</span> スポットガイド</div>
+  <div class="spot-cards">
+
+    <!-- 淡路夢舞台 -->
+    <div class="spot-card">
+      <div class="spot-card-header" style="background:#FFF5F0;">
+        <div class="spot-illust">🎹</div>
+        <div class="spot-info">
+          <div class="spot-name">① 淡路夢舞台</div>
+          <div class="spot-tags">
+            <span class="tag">ストリートピアノ</span>
+            <span class="tag coral">安藤忠雄建築</span>
+            <span class="tag green">百段苑</span>
+          </div>
+          <div class="spot-desc">
+            世界的建築家・安藤忠雄氏グランドデザインの施設群。展望テラス1階に設置された「夢ピアノ」は10時〜17時開放。春は百段苑でスプリングフェスティバル開催中🌸
+          </div>
+        </div>
+      </div>
+      <div class="spot-trivia">
+        <div class="trivia-title">💡 豆知識</div>
+        <div class="trivia-text">
+          関西国際空港建設のため土砂を採取した跡地（約130ha）を自然再生したのがこの施設。100万枚のホタテ貝の貝殻を職人が一枚一枚敷き詰めた「貝の浜」や、噴水1000本の水景など見どころ満載。ストリートピアノには淡路島で見られる青い鳥「イソヒヨドリ」がデザインされています🐦
+        </div>
+      </div>
+    </div>
+
+    <!-- クラフトサーカス -->
+    <div class="spot-card">
+      <div class="spot-card-header" style="background:#F0FFF4;">
+        <div class="spot-illust">🎪</div>
+        <div class="spot-info">
+          <div class="spot-name">② クラフトサーカス</div>
+          <div class="spot-tags">
+            <span class="tag green">シーサイド</span>
+            <span class="tag green">マーケット</span>
+            <span class="tag">11:00〜19:00</span>
+          </div>
+          <div class="spot-desc">
+            播磨灘の海と夕陽が一望できるシーサイドレストラン&マーケット。海王市場・クラフトキッチン・クラフトマルシェなど約300席のフードコートスタイル。定休日は木曜。
+          </div>
+        </div>
+      </div>
+      <div class="spot-trivia">
+        <div class="trivia-title">💡 豆知識</div>
+        <div class="trivia-text">
+          パソナグループが運営する「淡路島西海岸」エリアの中核施設。淡路島産の「北坂たまご」を使っただし巻き卵や、淡路島玉ねぎスープがお土産として人気No.1！クラフトマルシェの玉ねぎスープは要チェック🧅
+        </div>
+      </div>
+    </div>
+
+    <!-- ONOKORO -->
+    <div class="spot-card">
+      <div class="spot-card-header" style="background:#F5F0FF;">
+        <div class="spot-illust">🗼</div>
+        <div class="spot-info">
+          <div class="spot-name">③ 淡路ワールドパーク ONOKORO</div>
+          <div class="spot-tags">
+            <span class="tag purple">ミニチュアワールド</span>
+            <span class="tag purple">世界遺産</span>
+            <span class="tag">9:30〜17:00</span>
+          </div>
+          <div class="spot-desc">
+            世界の有名建築物を1/25スケールで再現した「ミニチュアワールド」が圧巻！凱旋門・コロッセオ・万里の長城など18の建造物。ジップライン・クラフト体験・恐竜も。
+          </div>
+        </div>
+      </div>
+      <div class="spot-trivia">
+        <div class="trivia-title">💡 豆知識</div>
+        <div class="trivia-text">
+          入園料は大人1,600円（アソビューで事前購入なら1,400円でお得！）。「おのころ」の名は日本神話の「磤馭慮島（おのごろじま）」から。園内の「産直市場おのころ畑」は入園料不要で、淡路島の朝採れ野菜をお得に買えます🥕
+        </div>
+      </div>
+    </div>
+
+    <!-- 洲本城跡 -->
+    <div class="spot-card">
+      <div class="spot-card-header" style="background:#FFFDE7;">
+        <div class="spot-illust">🏯</div>
+        <div class="spot-info">
+          <div class="spot-name">洲本城跡（立ち寄り）</div>
+          <div class="spot-tags">
+            <span class="tag sand">続100名城</span>
+            <span class="tag sand">常時無料</span>
+            <span class="tag sand">築城500周年🎉</span>
+          </div>
+          <div class="spot-desc">
+            大永6年（1526年）築城。全国でも数例しかない「登り石垣」が残る名城。本丸天守台から大阪湾を一望。2026年は築城500周年記念の年！
+          </div>
+        </div>
+      </div>
+      <div class="spot-trivia">
+        <div class="trivia-title">💡 豆知識</div>
+        <div class="trivia-text">
+          天守台にある模擬天守は昭和4年（1929年）に建てられた日本最古の鉄筋コンクリート製模擬天守。本丸内には「046cafe（おしろかふぇ）」があり、淡路瓦を使った歴代城主の家紋マグネットが名物みやげ🏯
+        </div>
+      </div>
+    </div>
+
+    <!-- イングランドの丘 -->
+    <div class="spot-card">
+      <div class="spot-card-header" style="background:#F0FFF4;">
+        <div class="spot-illust">🐨</div>
+        <div class="spot-info">
+          <div class="spot-name">⑤ イングランドの丘</div>
+          <div class="spot-tags">
+            <span class="tag green">コアラ</span>
+            <span class="tag green">ネモフィラ</span>
+            <span class="tag green">農業公園</span>
+            <span class="tag">9:30〜17:00</span>
+          </div>
+          <div class="spot-desc">
+            イギリスの湖水地方をテーマにした農業公園（南あわじ市）。2種類のコアラ・羊・モルモットなど動物が充実。4月は春のネモフィラが見頃🌸
+          </div>
+        </div>
+      </div>
+      <div class="spot-trivia">
+        <div class="trivia-title">💡 豆知識</div>
+        <div class="trivia-text">
+          2026年は開園25周年！「ひつじの にこ」が25周年アンバサダーに就任。自家工房「おいしい工房」のはちみつ食パン・手作りソーセージが絶品。コアラは2種類いてどちらも国内でも珍しい展示です🐨
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ========== ホテル情報 ========== -->
+<div class="page" style="background: var(--sea-pale);">
+  <div class="section-title" style="color: var(--text);">
+    <span class="icon">🏨</span> 宿泊先ガイド
+  </div>
+  <div class="hotel-card">
+    <div class="hotel-name">ホテルニューアワジ</div>
+    <div class="hotel-sub">〒656-0023 兵庫県洲本市小路谷20番地 ｜ TEL: 0570-079-922</div>
+    <div class="hotel-info-grid">
+      <div class="hotel-info-item">
+        <div class="hotel-info-label">チェックイン</div>
+        <div class="hotel-info-value">15:00〜</div>
+      </div>
+      <div class="hotel-info-item">
+        <div class="hotel-info-label">チェックアウト</div>
+        <div class="hotel-info-value">〜09:00</div>
+      </div>
+      <div class="hotel-info-item">
+        <div class="hotel-info-label">駐車場</div>
+        <div class="hotel-info-value">無料・200台</div>
+      </div>
+      <div class="hotel-info-item">
+        <div class="hotel-info-label">温泉</div>
+        <div class="hotel-info-value">宿泊者無料</div>
+      </div>
+    </div>
+    <div class="onsen-row">
+      <div class="onsen-title">♨️ 温泉施設（宿泊者無料）</div>
+      <div class="onsen-badges">
+        <span class="onsen-badge">淡路棚田の湯</span>
+        <span class="onsen-badge">くにうみの湯</span>
+        <span class="onsen-badge">天宮の雫</span>
+        <span class="onsen-badge">露天風呂</span>
+        <span class="onsen-badge">貸切風呂</span>
+        <span class="onsen-badge">サウナ</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="trivia-col">
+    <div class="trivia-col-title">♨️ 温泉スケジュール（入れ替え制）</div>
+    <div class="trivia-col-body">
+      <strong>夜（12:00〜24:00）</strong>：男性→淡路棚田の湯 ／ 女性→くにうみの湯<br>
+      <strong>朝（日の出〜）</strong>：男性→くにうみの湯（〜11:00）／ 女性→淡路棚田の湯（〜10:00）<br><br>
+      泉質はアルカリ単純泉・ナトリウム塩化物強塩泉など複数の源泉！「洲本温泉」と「古茂江温泉」の2種の湯くらべが名物です。
+    </div>
+  </div>
+
+  <div class="trivia-col" style="margin-top:12px; background: linear-gradient(135deg, #FFF5F0, #FFF0F5);">
+    <div class="trivia-col-title">🍽️ 食事について</div>
+    <div class="trivia-col-body">
+      <strong>朝食バイキング</strong>：淡路島の旬素材を使った豊富なラインナップ。7:30頃がおすすめ。<br>
+      <strong>夕食（部屋食）</strong>：淡路牛・鮮魚・淡路野菜など山海の幸を個室でゆっくりと♪<br>
+      <strong>昼食</strong>：コンビニ調達でOK！各スポットのテラスで海景色と一緒に🌊
+    </div>
+  </div>
+</div>
+
+<!-- ========== 持ち物チェックリスト ========== -->
+<div class="page purple">
+  <div class="section-title"><span class="icon">🎒</span> 持ち物チェックリスト</div>
+  <div class="checklist">
+    <div class="check-item"><div class="check-box"></div>運転免許証</div>
+    <div class="check-item"><div class="check-box"></div>ETCカード</div>
+    <div class="check-item"><div class="check-box"></div>スマートフォン</div>
+    <div class="check-item"><div class="check-box"></div>充電器・モバイルバッテリー</div>
+    <div class="check-item"><div class="check-box"></div>カメラ</div>
+    <div class="check-item"><div class="check-box"></div>財布・現金</div>
+    <div class="check-item"><div class="check-box"></div>着替え（2日分）</div>
+    <div class="check-item"><div class="check-box"></div>洗面用具</div>
+    <div class="check-item"><div class="check-box"></div>温泉用タオル</div>
+    <div class="check-item"><div class="check-box"></div>日焼け止め</div>
+    <div class="check-item"><div class="check-box"></div>歩きやすい靴</div>
+    <div class="check-item"><div class="check-box"></div>羽織れるもの（朝晩寒い）</div>
+    <div class="check-item"><div class="check-box"></div>雨具（念のため）</div>
+    <div class="check-item"><div class="check-box"></div>このしおり📖</div>
+  </div>
+  <div class="trivia-col" style="margin-top:16px;">
+    <div class="trivia-col-title">🌸 4月の淡路島の気候</div>
+    <div class="trivia-col-body">
+      4月の淡路島は平均気温12〜17℃。日中は暖かく過ごしやすいですが、朝晩は冷えます。春の潮風も吹くので薄手の羽織ものは必須！5月のGWに向けて観光客が増える時期なので、人気スポットは早め早めの行動を🌞
+    </div>
+  </div>
+</div>
+
+<!-- ========== 淡路島グルメ豆知識 ========== -->
+<div class="page sand">
+  <div class="section-title"><span class="icon">🍴</span> 淡路島グルメ豆知識</div>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+    <div style="background:white; border-radius:14px; padding:14px; text-align:center;">
+      <div style="font-size:36px;">🧅</div>
+      <div style="font-weight:900; font-size:13px; margin:6px 0 4px;">淡路島たまねぎ</div>
+      <div style="font-size:11px; color:var(--text-light); font-family:'Klee One',cursive; line-height:1.6;">温暖な気候と潮風に育まれた糖度の高い玉ねぎ。生で食べても辛くない！日本全国シェア約11%</div>
+    </div>
+    <div style="background:white; border-radius:14px; padding:14px; text-align:center;">
+      <div style="font-size:36px;">🐄</div>
+      <div style="font-weight:900; font-size:13px; margin:6px 0 4px;">淡路牛</div>
+      <div style="font-size:11px; color:var(--text-light); font-family:'Klee One',cursive; line-height:1.6;">神戸牛のルーツとも言われる淡路牛。島内で肥育された黒毛和牛は旨味が濃く、ホテルの夕食で堪能！</div>
+    </div>
+    <div style="background:white; border-radius:14px; padding:14px; text-align:center;">
+      <div style="font-size:36px;">🐟</div>
+      <div style="font-weight:900; font-size:13px; margin:6px 0 4px;">淡路島しらす</div>
+      <div style="font-size:11px; color:var(--text-light); font-family:'Klee One',cursive; line-height:1.6;">播磨灘で獲れる新鮮なしらすは淡路島の名産。釜揚げしらすは絶品。夢舞台レストランでも提供中</div>
+    </div>
+    <div style="background:white; border-radius:14px; padding:14px; text-align:center;">
+      <div style="font-size:36px;">🐙</div>
+      <div style="font-weight:900; font-size:13px; margin:6px 0 4px;">淡路島タコ</div>
+      <div style="font-size:11px; color:var(--text-light); font-family:'Klee One',cursive; line-height:1.6;">鳴門海峡の急流で鍛えられた身が引き締まったタコ。たこせんべいや刺身など多彩に楽しめる</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 緊急連絡先 ========== -->
+<div class="page" style="background:#F8F8FF;">
+  <div class="section-title"><span class="icon">📞</span> 緊急連絡先・メモ</div>
+  <div style="display:flex; flex-direction:column; gap:8px;">
+    <div style="background:white; border-radius:12px; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; border:1px solid rgba(0,0,0,0.06);">
+      <div>
+        <div style="font-size:12px; color:var(--text-light);">🏨 ホテルニューアワジ</div>
+        <div style="font-size:13px; font-weight:700;">0570-079-922</div>
+      </div>
+      <div style="font-size:24px;">📞</div>
+    </div>
+    <div style="background:white; border-radius:12px; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; border:1px solid rgba(0,0,0,0.06);">
+      <div>
+        <div style="font-size:12px; color:var(--text-light);">🗼 ONOKORO</div>
+        <div style="font-size:13px; font-weight:700;">0799-62-1192</div>
+      </div>
+      <div style="font-size:24px;">📞</div>
+    </div>
+    <div style="background:white; border-radius:12px; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; border:1px solid rgba(0,0,0,0.06);">
+      <div>
+        <div style="font-size:12px; color:var(--text-light);">🐨 イングランドの丘</div>
+        <div style="font-size:13px; font-weight:700;">0799-43-2626</div>
+      </div>
+      <div style="font-size:24px;">📞</div>
+    </div>
+    <div style="background:white; border-radius:12px; padding:12px 16px; border:1px solid rgba(0,0,0,0.06);">
+      <div style="font-size:12px; color:var(--text-light); margin-bottom:8px;">📝 旅のメモ</div>
+      <div style="height:60px; border-bottom:1px dashed #ddd; margin-bottom:8px;"></div>
+      <div style="height:60px; border-bottom:1px dashed #ddd;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 裏表紙 ========== -->
+<div class="back-cover">
+  <div class="back-cover-emoji">🌊 🌺 🐨 🎹 🏯</div>
+  <div class="back-cover-title">よい旅を！</div>
+  <div class="back-cover-sub">
+    国生みの島・淡路島で<br>
+    最高の思い出を作ってきてください 🌟<br><br>
+    <strong>2026年4月5日（日）〜6日（月）</strong><br>
+    淡路島ドライブ旅行
+  </div>
+  <div style="margin-top:24px; font-size:32px; opacity:0.5; letter-spacing:12px;">
+    ～～～
+  </div>
+</div>
+
+</body>
+</html>
